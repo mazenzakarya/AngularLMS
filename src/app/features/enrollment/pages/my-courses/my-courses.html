@@ -1,0 +1,27 @@
+<div class="my-courses">
+    <h2>My Courses</h2>
+
+    <div *ngIf="loading">Loading...</div>
+
+    <div *ngIf="!loading && courses.length === 0">
+        You are not enrolled in any courses.
+    </div>
+
+    <ul *ngIf="courses.length > 0">
+        <li *ngFor="let c of courses">
+            <strong>{{ c.course?.title || c.courseId?.title || 'Untitled course' }}</strong>
+
+            <span *ngIf="c.course?.description || c.courseId?.description">
+                - {{ c.course?.description || c.courseId?.description }}
+            </span>
+
+            <a *ngIf="c.course?._id || c.courseId?._id" [routerLink]="['/courses', c.course?._id || c.courseId?._id]">
+                View
+            </a>
+
+            <button (click)="unenroll(c._id)">
+                Unenroll
+            </button>
+        </li>
+    </ul>
+</div>

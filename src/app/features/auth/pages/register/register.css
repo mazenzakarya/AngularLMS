@@ -1,0 +1,27 @@
+.register {
+    max-width: 520px;
+    margin: 24px auto
+}
+
+.register label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px
+}
+
+.register input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    align-items: center
+}
+
+.error {
+    color: #c00;
+    margin-top: 12px
+}

@@ -1,0 +1,14 @@
+.my-courses {
+    max-width: 720px;
+    margin: 24px auto
+}
+
+.my-courses ul {
+    list-style: none;
+    padding: 0
+}
+
+.my-courses li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee
+}

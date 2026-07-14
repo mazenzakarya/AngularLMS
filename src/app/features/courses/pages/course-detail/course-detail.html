@@ -1,0 +1,18 @@
+<div *ngIf="course" class="course-detail">
+    <h2>{{ course.title }}</h2>
+    <p>{{ course.description }}</p>
+    <p><strong>Price:</strong> {{ course.price | currency }}</p>
+    <p><strong>Instructor:</strong> {{ course.instructorId }}</p>
+    <button (click)="enroll()">Enroll</button>
+
+    <section *ngIf="lessons.length">
+        <h3>Lessons</h3>
+        <ul>
+            <li *ngFor="let l of lessons">
+                <a [routerLink]="['/lessons', l._id]">{{ l.title }}</a>
+            </li>
+        </ul>
+    </section>
+</div>
+
+<div *ngIf="loading">Loading...</div>

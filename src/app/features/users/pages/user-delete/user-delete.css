@@ -1,0 +1,9 @@
+.user-delete {
+    display: inline-block
+}
+
+.confirm {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}

@@ -1,0 +1,26 @@
+<div class="register">
+    <h2>Register</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+        <div>
+            <label>Name</label>
+            <input formControlName="name" />
+        </div>
+        <div>
+            <label>Email</label>
+            <input formControlName="email" type="email" />
+        </div>
+        <div>
+            <label>Password</label>
+            <input formControlName="password" type="password" />
+        </div>
+        <div>
+            <label>Profile image (optional)</label>
+            <input type="file" (change)="onFileChange($event)" />
+        </div>
+        <div class="actions">
+            <button type="submit" [disabled]="loading">Register</button>
+            <a routerLink="/login">Login</a>
+        </div>
+        <div class="error" *ngIf="error">{{ error }}</div>
+    </form>
+</div>

@@ -1,0 +1,14 @@
+<div class="profile" *ngIf="user">
+    <h2>{{ user.name }}</h2>
+    <img *ngIf="user.profileImage" [src]="user.profileImage" alt="profile" width="120" />
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p *ngIf="user.groups && user.groups.length"><strong>Groups:</strong> {{ user.groups.join(', ') }}</p>
+    <div class="actions">
+        <button (click)="edit()">Edit</button>
+        <a [routerLink]="[]" (click)="$event.preventDefault()"> </a>
+        <app-user-delete [userId]="user.id" (deleted)="onDeleted()"></app-user-delete>
+    </div>
+</div>
+
+<div *ngIf="loading">Loading...</div>
+<div class="error" *ngIf="error">{{ error }}</div>

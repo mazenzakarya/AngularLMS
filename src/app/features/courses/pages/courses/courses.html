@@ -1,0 +1,49 @@
+<section class="courses-page">
+    <header class="courses-header">
+        <h1>Courses</h1>
+        <p>Browse all available courses below.</p>
+    </header>
+
+    <section class="course-form-card">
+        <h2>Add a new course</h2>
+        <form (ngSubmit)="addCourse()" #courseForm="ngForm" autocomplete="off">
+            <div class="form-row">
+                <label for="title">Title</label>
+                <input id="title" name="title" type="text" [(ngModel)]="newCourse.title" required />
+            </div>
+
+            <div class="form-row">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="3" [(ngModel)]="newCourse.description"
+                    required></textarea>
+            </div>
+
+            <div class="form-row">
+                <label for="price">Price</label>
+                <input id="price" name="price" type="number" min="0" [(ngModel)]="newCourse.price" />
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Saving...' : 'Add Course' }}</button>
+            </div>
+
+            <div *ngIf="errorMessage" class="form-error">{{ errorMessage }}</div>
+        </form>
+    </section>
+
+    <div *ngIf="courses.length; else noCourses" class="courses-list">
+        <article *ngFor="let course of courses" class="course-card">
+            <div class="course-card__header">
+                <h2>{{ course.title }}</h2>
+                <span class="course-price">{{ course.price | currency }}</span>
+            </div>
+            <p>{{ course.description }}</p>
+        </article>
+    </div>
+
+    <ng-template #noCourses>
+        <div class="empty-state">
+            No courses are available right now. Please check back later.
+        </div>
+    </ng-template>
+</section>

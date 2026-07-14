@@ -1,0 +1,14 @@
+.edit {
+    max-width: 640px;
+    margin: 24px auto
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px
+}
+
+.error {
+    color: #c00
+}

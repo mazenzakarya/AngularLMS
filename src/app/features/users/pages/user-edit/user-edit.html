@@ -1,0 +1,26 @@
+<div class="edit">
+    <h2>Edit profile</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+        <div>
+            <label>Name</label>
+            <input formControlName="name" />
+        </div>
+        <div>
+            <label>Email</label>
+            <input formControlName="email" type="email" />
+        </div>
+        <div>
+            <label>Password (leave blank to keep)</label>
+            <input formControlName="password" type="password" />
+        </div>
+        <div>
+            <label>Profile image URL</label>
+            <input formControlName="profileImage" />
+        </div>
+        <div class="actions">
+            <button type="submit" [disabled]="loading">Save</button>
+            <button type="button" (click)="cancel()">Cancel</button>
+        </div>
+        <div class="error" *ngIf="error">{{ error }}</div>
+    </form>
+</div>

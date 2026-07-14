@@ -1,0 +1,19 @@
+.profile {
+    max-width: 640px;
+    margin: 24px auto
+}
+
+.profile img {
+    display: block;
+    margin-bottom: 12px
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px
+}
+
+.error {
+    color: #c00
+}

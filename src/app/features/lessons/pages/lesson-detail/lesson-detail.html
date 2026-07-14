@@ -1,0 +1,26 @@
+<div *ngIf="lesson" class="lesson-detail">
+    <h2>{{ lesson.title }}</h2>
+    <p>{{ lesson.content }}</p>
+    <p><strong>Course Id:</strong> {{ lesson.courseId }}</p>
+
+    <section class="lesson-chat">
+        <h3>Lesson Chat</h3>
+        <p class="chat-status">{{ chatStatus }}</p>
+        <p *ngIf="historyLoading" class="chat-loading">Loading chat history...</p>
+
+        <div class="chat-box">
+            <div *ngFor="let msg of messages" [class.system]="msg.system" class="chat-message">
+                <strong *ngIf="!msg.system">{{ msg.userName }}:</strong>
+                <span>{{ msg.message }}</span>
+            </div>
+        </div>
+
+        <div class="chat-input-row">
+            <input [(ngModel)]="messageText" placeholder="Type a message..." />
+            <button (click)="sendLessonMessage()" [disabled]="!messageText.trim()">Send</button>
+        </div>
+    </section>
+</div>
+
+<div *ngIf="loading">Loading lesson...</div>
+<div *ngIf="!loading && errorMessage" class="error">{{ errorMessage }}</div>

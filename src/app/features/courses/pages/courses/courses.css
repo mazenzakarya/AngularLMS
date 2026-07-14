@@ -1,0 +1,125 @@
+.courses-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.courses-header {
+    margin-bottom: 1.5rem;
+}
+
+.courses-header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.courses-header p {
+    margin: 0.5rem 0 0;
+    color: #555;
+}
+
+.courses-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.course-form-card {
+    border: 1px solid #dcdcdc;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    background-color: #fafafa;
+    margin-bottom: 1.5rem;
+}
+
+.course-form-card h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+.form-row {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.form-row label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-row input,
+.form-row textarea {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    color: #0f172a;
+    background: #fff;
+}
+
+.form-row textarea {
+    min-height: 5rem;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.form-actions button {
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    background-color: #2563eb;
+    cursor: pointer;
+}
+
+.form-actions button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.form-error {
+    color: #b91c1c;
+    margin-top: 0.75rem;
+}
+
+.course-card {
+    border: 1px solid #dcdcdc;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.course-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.course-card h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.course-price {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.empty-state {
+    padding: 1rem;
+    border: 1px dashed #cbd5e1;
+    border-radius: 0.75rem;
+    color: #475569;
+    background-color: #f8fafc;
+}

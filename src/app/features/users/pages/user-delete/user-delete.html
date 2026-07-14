@@ -1,0 +1,8 @@
+<div class="user-delete">
+    <button *ngIf="!confirming" (click)="confirm()">Delete</button>
+    <div *ngIf="confirming" class="confirm">
+        <span>Are you sure?</span>
+        <button (click)="remove()" [disabled]="loading">Yes</button>
+        <button (click)="cancel()">No</button>
+    </div>
+</div>
